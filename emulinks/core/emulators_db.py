@@ -48,6 +48,10 @@ _SWITCH_FOLDERS = {
     "load": "mods", "post_shaders": "mods", "screenshots": "media", "tas": "other",
     "shader": "cache", "cache": "cache", "dump": "cache", "log": "cache",
     "crash_dumps": "cache", "icons": "cache",
+    # Forks nuevos (Eden, Lichii, Eglantine): plugins de escalado y generación de
+    # cuadros que el emulador vuelve a bajar o armar, y carátulas descargadas.
+    "lossless": "cache", "streamline": "cache", "fidelityfx": "cache",
+    "flyhigh": "cache", "names": "cache", "artwork": "media",
 }
 _SWITCH_NOTES = {
     "nand": "note.switch_nand", "keys": "note.switch_keys",
@@ -89,6 +93,12 @@ def _3ds_fork(name, win_dir, linux_dir, exes):
 EMULATOR_DB: Dict[str, Dict[str, Any]] = {
     # ── Nintendo Switch ────────────────────────────────────────────────
     "eden": _switch_fork("eden", "Eden (Switch)", ["eden.exe"]),
+    # Switch 2 (forks de Eden). Carpetas verificadas en el código fuente
+    # (src/common/fs/fs_paths.h: EDEN_DIR) y en una PC con los dos instalados.
+    # Fritchii no va aparte: usa la carpeta de Eden y el mismo lichii.exe que
+    # Lichii, así que lo cubren esas dos entradas (ver Usage.md).
+    "lichii": _switch_fork("lichii", "Lichii (Switch 2)", ["lichii.exe"]),
+    "eglantine": _switch_fork("eglantine", "Eglantine (Switch 2)", ["eglantine*.exe"]),
     "citron": _switch_fork("citron", "Citron (Switch)", ["citron.exe"]),
     "sudachi": _switch_fork("sudachi", "Sudachi (Switch)", ["sudachi.exe"]),
     "suyu": _switch_fork("suyu", "suyu (Switch)", ["suyu.exe"]),

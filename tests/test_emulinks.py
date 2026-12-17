@@ -178,6 +178,26 @@ def test_scan_install_keeps_unknown_folders_and_classifies():
         assert not any("_backup_" in f["name"] for f in folders + files)
 
 
+def test_switch2_forks_folders_are_classified():
+    """Lichii y Eglantine (Switch 2): mismas carpetas que Eden más plugins de
+    escalado; las partidas y las keys quedan tildadas, lo regenerable no."""
+    with tempfile.TemporaryDirectory() as t:
+        d = Path(t)
+        names = ("nand", "sdmc", "keys", "load", "config", "streamline", "fidelityfx",
+                 "flyhigh", "lossless", "names", "artwork")
+        for name in names:
+            (d / name).mkdir()
+        for emu in ("lichii", "eglantine"):
+            folders, _files = detection.scan_install(d, EMULATOR_DB[emu], in_place=False)
+            by_name = {f["name"]: f for f in folders}
+            assert not [n for n in names if by_name[n]["category"] == "other"], emu
+            for n in ("nand", "sdmc", "keys", "load", "config"):
+                assert by_name[n]["checked"], (emu, n)
+            for n in ("streamline", "fidelityfx", "flyhigh", "lossless", "names"):
+                assert by_name[n]["category"] == "cache" and not by_name[n]["checked"], (emu, n)
+            assert by_name["artwork"]["category"] == "media"
+
+
 def test_portable_rules_and_apply_detection_only_adds():
     with tempfile.TemporaryDirectory() as t:
         root = Path(t)

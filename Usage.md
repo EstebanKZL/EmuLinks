@@ -40,6 +40,19 @@ Los números de arriba (enlazado, pendiente, con problemas) resumen la tabla.
   verifica, sincroniza o elimina.
 - Doble clic en un emulador: **restaurar un backup** en la carpeta compartida.
 
+### Emuladores que reconoce Autodetectar
+
+Switch: Eden, Citron, Sudachi, suyu, yuzu y Ryujinx · Switch 2: **Lichii** y
+**Eglantine** · PS1 a PS4, PSP y PS Vita · 3DS, Wii U, GameCube/Wii, DS y GBA ·
+Xbox y Xbox 360 · Dreamcast · RetroArch, MAME y ScummVM. Cualquier otro se
+puede cargar a mano con **Añadir**.
+
+**Fritchii** (Switch 2) no aparece aparte: guarda sus datos en la misma carpeta
+que Eden (`%APPDATA%\eden`) y su ejecutable se llama igual que el de Lichii
+(`lichii.exe`). Instalado, lo protege la entrada de **Eden**; portable (con la
+carpeta `user` al lado del `.exe`), Autodetectar lo muestra como **Lichii** y se
+puede renombrar con **Editar**.
+
 ## Opciones
 
 - **Backup de seguridad antes de enlazar**: antes de reemplazar una carpeta por

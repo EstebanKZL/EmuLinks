@@ -5,6 +5,31 @@ Todas las versiones notables de EmuLinks. El formato sigue
 [SemVer](https://semver.org/lang/es/). La versión vive en el archivo `VERSION`,
 fuente única que leen el programa, el instalador y los nombres de los artefactos.
 
+## [Sin publicar]
+
+### Agregado
+- Emuladores de Switch 2 en Autodetectar: **Lichii** (`%APPDATA%\lichii`) y
+  **Eglantine** (`%APPDATA%\eglantine`), también en versión portable. Fritchii
+  queda cubierto por las entradas de Eden y Lichii (ver Usage.md).
+- Carpetas nuevas de los forks de Switch clasificadas: `streamline`,
+  `fidelityfx`, `flyhigh`, `lossless` y `names` como caché (sin tildar) y
+  `artwork` como imágenes. Antes aparecían como "Sin clasificar".
+
+### Cambiado
+- Orden de la carpeta del proyecto:
+  - `installer/emulinks.iss` → `packaging/windows/emulinks.iss` (todo el
+    empaquetado en `packaging/`, una carpeta por sistema).
+  - `requirements-build.txt`, `requirements-dev.txt` y `requirements-legacy.txt`
+    → `requirements/build.txt`, `dev.txt` y `legacy.txt`.
+  - Actualizados `scripts/build.py`, el workflow y las guías.
+- README completo y simple: instalar, usar, carpetas, comandos, publicar,
+  colaborar y privacidad. Absorbe lo que estaba en `CONTRIBUTING.md`.
+- `ROADMAP.md` deja solo lo pendiente (lo hecho está en este registro).
+
+### Quitado
+- `CONTRIBUTING.md` (su contenido pasó al README).
+- `licenses/GPL-3.0.txt`: era una copia idéntica de `LICENSE`.
+
 ## [6.6.0] — 2026-11-11
 
 ### Cambiado

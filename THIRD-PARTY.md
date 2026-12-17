@@ -10,8 +10,9 @@ reconocen y cuyas licencias se respetan:
 | Python (intérprete y biblioteca estándar) | Python Software Foundation | PSF-2.0 |
 | Universal C Runtime (solo builds para Windows 7) | Microsoft | Redistribuible del Windows SDK |
 
-El texto completo de cada licencia está en la carpeta [`licenses/`](licenses/)
-(la LGPL-3.0 se apoya en la GPL-3.0, que también se incluye).
+El texto completo de cada licencia está en la carpeta [`licenses/`](licenses/).
+La LGPL-3.0 se apoya en la GPL-3.0, cuyo texto es el [`LICENSE`](LICENSE) de
+EmuLinks.
 
 Qt y PySide se distribuyen como bibliotecas separadas dentro de la carpeta del
 programa, sin modificar; se pueden reemplazar por otra versión compatible.

@@ -1,6 +1,6 @@
 """Lógica de filesystem: enlaces/junctions, backups, estado y sincronización.
 
-Reglas de seguridad (ver CONTRIBUTING.md): antes de cualquier borrado de carpeta se
+Reglas de seguridad (ver README.md): antes de cualquier borrado de carpeta se
 llama a assert_safe_to_remove(); los enlaces se detectan con is_link_like() y
 se quitan con remove_link(), nunca con rmtree.
 """

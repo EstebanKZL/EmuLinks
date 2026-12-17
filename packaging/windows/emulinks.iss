@@ -16,10 +16,10 @@
   #define MinWin "10.0"
 #endif
 #ifndef SourceDir
-  #define SourceDir "..\build\nuitka\main.dist"
+  #define SourceDir "..\..\build\nuitka\main.dist"
 #endif
 #ifndef OutputDir
-  #define OutputDir "..\dist\release"
+  #define OutputDir "..\..\dist\release"
 #endif
 #ifndef Publisher
   #define Publisher "EstebanKZL"
@@ -46,7 +46,7 @@ DefaultDirName={autopf}\{#AppName}
 DisableProgramGroupPage=yes
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
-SetupIconFile=..\assets\icon.ico
+SetupIconFile=..\..\assets\icon.ico
 OutputDir={#OutputDir}
 OutputBaseFilename={#OutputName}
 VersionInfoVersion={#AppVersion}

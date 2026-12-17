@@ -152,7 +152,7 @@ def build_windows(v, backend: str, installer: bool):
     run([iscc, "/Q", "/DAppVersion=" + v.APP_VERSION, "/DArch=" + arch(),
          "/DMinWin=" + ("6.1sp1" if legacy else "10.0"), "/DSourceDir={}".format(standalone),
          "/DOutputDir={}".format(RELEASE), "/DOutputName=" + tag + "-setup",
-         "/DPublisher=" + v.APP_PUBLISHER, ROOT / "installer" / "emulinks.iss"])
+         "/DPublisher=" + v.APP_PUBLISHER, ROOT / "packaging" / "windows" / "emulinks.iss"])
 
 
 def package_appimage(v, standalone: Path, appimagetool: str, target_arch: str):
