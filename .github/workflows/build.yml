@@ -187,11 +187,15 @@ jobs:
           merge-multiple: true
       - name: SHA256SUMS y notas del CHANGELOG
         run: |
-          cd artifacts && sha256sum * > SHA256SUMS.txt && cd ..
+          # Cada job sube los suyos dentro de ejecutables_v<versión>/: se juntan en release/.
+          mkdir -p release
+          find artifacts -type f -name 'EmuLinks-*' -exec mv {} release/ \;
+          test -n "$(ls release)"
+          (cd release && sha256sum EmuLinks-* > SHA256SUMS.txt)
           ver="${GITHUB_REF_NAME#v}"
           awk -v v="$ver" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md > notes.md
           test -s notes.md || echo "Versión $ver" > notes.md
       - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65  # v2.6.2
         with:
-          files: artifacts/*
+          files: release/*
           body_path: notes.md
