@@ -15,11 +15,14 @@ backend Qt definen la línea):
     PySide2     -> EmuLinks-<ver>-win7-{x64,x86}-{portable.zip,setup.exe}  Windows 7 a 11
     Linux       -> EmuLinks-<ver>-linux-{x86_64,i686}.AppImage
 (convención <AppName>-<versión>-<os>-<arq>-<variante>)
-Todo queda en dist/release/. El build parte de cero cada vez (borra build/ y dist/).
+Todo queda junto en dist/ejecutables_v<versión>/, con un SHA256SUMS.txt. El build
+parte de cero (borra build/ y la carpeta de esa versión); las carpetas de otras
+versiones no se tocan: solo se avisa que se pueden borrar.
 Tiene que correr en Python 3.8 (la línea de Windows 7).
 """
 
 import argparse
+import hashlib
 import importlib.util
 import os
 import platform
@@ -33,8 +36,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build" / "nuitka"
 DIST = ROOT / "dist"
-RELEASE = DIST / "release"
+RELEASE = DIST / "ejecutables"      # main() le suma la versión: dist/ejecutables_v<versión>
 ENTRY = ROOT / "main.py"
+ENTRY_SLUG = "EmuLinks"             # prefijo de los artefactos (main() lo toma de version.py)
 ISCC_CANDIDATES = [
     r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
     r"C:\Program Files\Inno Setup 6\ISCC.exe",
@@ -176,12 +180,29 @@ def package_appimage(v, standalone: Path, appimagetool: str, target_arch: str):
 
 
 def clean() -> None:
-    for d in (BUILD, DIST):
+    for d in (BUILD, RELEASE):
         shutil.rmtree(str(d), ignore_errors=True)
     RELEASE.mkdir(parents=True)
+    old = sorted(p.name for p in DIST.glob("ejecutables_v*") if p != RELEASE)
+    if old:
+        print("Ejecutables de otras versiones (se pueden borrar a mano): " + ", ".join(old))
+
+
+def write_checksums() -> None:
+    """SHA256SUMS.txt con el código de cada ejecutable, en el formato de sha256sum."""
+    lines = []
+    for f in sorted(RELEASE.glob(ENTRY_SLUG + "-*")):
+        h = hashlib.sha256()
+        with open(str(f), "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        lines.append("{}  {}\n".format(h.hexdigest(), f.name))
+    if lines:
+        (RELEASE / "SHA256SUMS.txt").write_text("".join(lines), encoding="utf-8")
 
 
 def main():
+    global RELEASE, ENTRY_SLUG
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-installer", action="store_true")
     ap.add_argument("--appimage", action="store_true")
@@ -192,6 +213,8 @@ def main():
     args = ap.parse_args()
 
     v = version_info()
+    RELEASE = DIST / "ejecutables_v{}".format(v.APP_VERSION)
+    ENTRY_SLUG = v.APP_SLUG
     if args.package_appimage:          # no compila: solo empaqueta (sin Qt en este Python)
         package_appimage(v, Path(args.package_appimage).resolve(), args.appimagetool,
                          args.arch or linux_arch())
@@ -207,6 +230,8 @@ def main():
         else:
             build_windows(v, backend, not args.no_installer)
     if RELEASE.exists():
+        write_checksums()
+        print("Ejecutables en {}:".format(RELEASE))
         for f in sorted(RELEASE.iterdir()):
             print("  {}  ({:.1f} MB)".format(f.name, f.stat().st_size / 1e6))
 

@@ -5,7 +5,7 @@ Todas las versiones notables de EmuLinks. El formato sigue
 [SemVer](https://semver.org/lang/es/). La versión vive en el archivo `VERSION`,
 fuente única que leen el programa, el instalador y los nombres de los artefactos.
 
-## [Sin publicar]
+## [6.7.0] — 2026-12-17
 
 ### Agregado
 - Emuladores de Switch 2 en Autodetectar: **Lichii** (`%APPDATA%\lichii`) y
@@ -25,6 +25,9 @@ fuente única que leen el programa, el instalador y los nombres de los artefacto
 - README completo y simple: instalar, usar, carpetas, comandos, publicar,
   colaborar y privacidad. Absorbe lo que estaba en `CONTRIBUTING.md`.
 - `ROADMAP.md` deja solo lo pendiente (lo hecho está en este registro).
+- `scripts/build.py` deja los ejecutables todos juntos en
+  `dist/ejecutables_v<versión>/` (antes `dist/release/`), con un
+  `SHA256SUMS.txt`; el README explica cómo se arman y dónde quedan.
 
 ### Quitado
 - `CONTRIBUTING.md` (su contenido pasó al README).
@@ -102,6 +105,7 @@ Primera versión pública.
 - Interfaz bilingüe con temas Grafito/Papel.
 - Integración y empaquetado por GitHub Actions; Release por tag.
 
+[6.7.0]: https://github.com/EstebanKZL/EmuLinks/releases/tag/v6.7.0
 [6.6.0]: https://github.com/EstebanKZL/EmuLinks/releases/tag/v6.6.0
 [6.5.1]: https://github.com/EstebanKZL/EmuLinks/releases/tag/v6.5.1
 [6.5]: https://github.com/EstebanKZL/EmuLinks/releases/tag/v6.5

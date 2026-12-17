@@ -8,8 +8,8 @@ probá con la última.
 
 | Versión | Soporte |
 |---------|---------|
-| 6.6.x   | ✅      |
-| < 6.6   | ❌      |
+| 6.7.x   | ✅      |
+| < 6.7   | ❌      |
 
 ## Cómo reportar una vulnerabilidad
 

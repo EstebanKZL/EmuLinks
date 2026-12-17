@@ -74,13 +74,33 @@ tus datos), los logs, y las notas de trabajo de asistentes de IA (`CLAUDE.md`).
 python -m pytest -q tests          # pruebas (también corren en GitHub)
 python main.py                     # abrir la app
 pip install -r requirements.txt -r requirements/build.txt
-python scripts/build.py            # Windows: portable .zip + instalador en dist/release
+python scripts/build.py            # arma los ejecutables (ver abajo)
 python scripts/make_icons.py       # regenerar los íconos si cambiás assets/icon.svg
 ```
 
-Los ejecutables se compilan con **Nuitka** (el código va como binario, sin `.py`
-ni `.pyc` legibles). Normalmente no hace falta compilar a mano: GitHub lo hace
-en cada cambio.
+## Ejecutables
+
+Se compilan con **Nuitka**: el código va como binario, sin `.py` ni `.pyc`
+legibles, y no hace falta instalar nada para usarlos.
+
+| Archivo | Para |
+|---|---|
+| `EmuLinks-<versión>-win-x64-setup.exe` / `-portable.zip` | Windows 10/11, 64 bits |
+| `EmuLinks-<versión>-win7-x64-setup.exe` / `-portable.zip` | Windows 7 a 11, 64 bits |
+| `EmuLinks-<versión>-win7-x86-setup.exe` / `-portable.zip` | Windows 7 a 11, 32 bits |
+| `EmuLinks-<versión>-linux-x86_64.AppImage` / `-linux-i686.AppImage` | Linux 64 / 32 bits |
+
+- **Dónde quedan:** todos juntos en `dist/ejecutables_v<versión>/` (por ejemplo
+  `dist/ejecutables_v6.7.0/`), con un `SHA256SUMS.txt` que tiene el código de
+  cada uno para comprobar que no cambiaron. Dejá solo la carpeta de la versión
+  actual; `build.py` avisa si quedaron de otras.
+- **Cómo se arman:** GitHub arma **todos** en cada cambio y, al publicar una
+  versión, los sube al Release. A mano, `python scripts/build.py` arma el de
+  la PC donde corre: con Python 3.12 de 64 bits sale `win-x64`; con Python 3.8
+  (32 o 64 bits) y `requirements/legacy.txt`, los `win7`. El instalador
+  necesita Inno Setup 6.
+- **Nunca van a git** (`dist/` está en `.gitignore`): se publican como archivos
+  del Release de su versión.
 
 ## Publicar una versión
 
@@ -90,6 +110,8 @@ en cada cambio.
 4. Crear y subir la etiqueta: `git tag v<versión>` y `git push origin v<versión>`.
 5. GitHub compila los ejecutables, prueba que cada uno arranque y publica el
    Release con los archivos, `SHA256SUMS.txt` y las notas del CHANGELOG.
+6. Para tener la copia local en `dist/ejecutables_v<versión>/`:
+   `gh release download v<versión> -D dist/ejecutables_v<versión>`.
 
 ## Colaborar
 
